@@ -39,7 +39,7 @@ button,input{font:inherit;color:inherit}
 .g img,.b img,.w0 img,.s img{box-shadow:0 0 0 1px #0004}
 .n{background:#fff;padding:2.5%}
 </style></head><body>
-<header class="w nav"><b><a href="#home">Tom French Art Collection</a></b><div id="nav"><a href="#glass">Glass and sculpture</a><a href="#art">Art</a><a href="#inventory">Inventory</a></div></header>
+<header class="w nav"><b><a href="#home">Tom French Art Collection</a></b><div id="nav"><a href="#glass">Glass and sculpture</a><a href="#art">Art</a><a href="#artists">Artists</a><a href="#story">The story</a><a href="#inventory">Inventory</a></div></header>
 
 <style>
 .hero{color:#1b1517;background:linear-gradient(#f7f5f2 78%,#e2dedb 84%,#d6d1cd)}
@@ -92,6 +92,7 @@ h1{font-size:clamp(36px,5.2vw,64px);max-width:15ch}
 <div class="line"><div class="hang" id="hang"></div><div class="row" id="row"></div></div>
 <p class="cap">The glass is shown roughly to scale; the red teardrop stands about 20½ inches. Choose any piece to see more.</p>
 </div></div>
+<section class="w sec" style="padding-bottom:0"><div class="hd"><h2>Highlights</h2><p>Twelve to see first</p></div><div class="high" id="high"></div><div style="height:clamp(32px,5vw,64px)"></div></section>
 <div class="duo"><a href="#glass"><strong>Glass and sculpture</strong><span id="hg">Art glass, ceramics and sculpture, one by one.</span></a><a href="#art"><strong>Art on the walls</strong><span id="ha">Paintings and prints, hung wall by wall.</span></a></div>
 <section class="w sec"><div class="hd"><h2>The collection in figures</h2></div><div class="sum" id="all" style="margin:0"></div></section>
 </div>
@@ -122,7 +123,7 @@ h1{font-size:clamp(36px,5.2vw,64px);max-width:15ch}
 </style>
 <div data-v="art" hidden>
 <nav class="bar" aria-label="Filter the art"><div class="w" id="abar"><button aria-pressed="true">All</button><button aria-pressed="false">Originals</button><button aria-pressed="false">Prints</button><input id="afind" type="search" placeholder="Search artist, title or place" aria-label="Search the art"></div></nav>
-<section class="w sec" style="padding-bottom:28px"><div class="hd"><h2>Art on the walls</h2><p id="an" aria-live="polite">Loading the art…</p></div><div class="sum" id="asum" style="margin:0"></div><p style="color:var(--soft);font-size:15px;margin-top:16px;max-width:70ch">These are small pictures taken from the printed inventory, with new frames drawn around them; full photographs will replace them. Sizes on the wall are not to scale.</p></section>
+<section class="w sec" style="padding-bottom:28px"><div class="hd"><h2>Art on the walls</h2><p id="an" aria-live="polite">Loading the art…</p></div><div class="sum" id="asum" style="margin:0"></div><p style="color:var(--soft);font-size:15px;margin-top:16px;max-width:70ch">These are the pictures photographed so far, along with small ones taken from the printed inventory until the rest are photographed. Some frames are redrawn. Sizes on the wall are not to scale.</p></section>
 <div id="walls"></div>
 </div>
 
@@ -136,6 +137,43 @@ h1{font-size:clamp(36px,5.2vw,64px);max-width:15ch}
 .inv td button{border:0;background:none;padding:0;text-align:left;cursor:pointer;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 @media(max-width:640px){.inv thead{display:none}.inv tr{display:block;border-bottom:1px solid var(--line);padding-block:10px}.inv td{display:inline-block;border:0;padding:0 14px 0 0;font-size:14px}.inv td:nth-child(2){display:block;font-size:16px}.inv td:nth-child(5)::before{content:'Paid ';color:var(--soft)}.inv td:nth-child(6)::before{content:'Value ';color:var(--soft)}.inv td:empty{display:none}}
 </style>
+<style>
+.high{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+@media(max-width:900px){.high{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:20px 14px}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{align-self:start;border:0;background:none;padding:0;text-align:left;cursor:pointer;display:block}
+.tile .f{display:flex;aspect-ratio:1;background:#e9e6e2;align-items:center;justify-content:center;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover}.tile img.art{object-fit:contain;padding:8px}
+.tile b{display:block;font-weight:600;font-size:14px;line-height:1.35;margin-top:8px}.tile span.d{display:block;font-size:13px;color:var(--soft);line-height:1.35}
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 40px;padding-block:32px;border-top:1px solid var(--line)}
+.maker h3{font-size:28px}.maker p{margin-top:10px;max-width:52ch}.maker p.c{color:var(--soft);font-size:15px}
+@media(max-width:760px){.maker{grid-template-columns:1fr}}
+.maps{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start}
+@media(max-width:800px){.maps{grid-template-columns:1fr}}
+.maps figure{margin:0}.maps figcaption{color:var(--soft);font-size:15px;margin-top:6px}
+.maps svg{width:100%;height:auto;display:block;background:light-dark(#eef0f1,#211d20);border-radius:4px}
+.land{fill:light-dark(#d9d3cc,#3d363a);stroke:light-dark(#fff,#151214);stroke-width:.6}
+.pin{cursor:pointer}.pin circle{fill:var(--red);fill-opacity:.75;stroke:var(--bg);stroke-width:1.5}.pin[aria-pressed=true] circle{fill:var(--ink);fill-opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;border-radius:4px;cursor:pointer}
+.chips button[aria-pressed=true],.years button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.years{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;padding-bottom:6px}
+.years button{flex:1 0 30px;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;border-radius:3px}
+.years i{display:block;width:72%;background:var(--red);border-radius:2px 2px 0 0;margin-block:3px}
+.years span{writing-mode:vertical-rl;padding-block:4px}
+</style>
+<div data-v="artists" hidden>
+<section class="w sec"><div class="hd"><h2>Artists and makers</h2><p id="mn"></p></div><div id="makers"></div>
+<div style="border-top:1px solid var(--line);padding-top:32px"><div class="hd"><h3 style="font-size:28px">One piece each</h3><p id="on"></p></div><div class="tiles" id="ones"></div></div></section>
+</div>
+<div data-v="story" hidden>
+<section class="w sec"><div class="hd"><h2>Where it came from</h2><p id="pn"></p></div>
+<div class="maps"><figure><svg id="wmap" viewBox="0 0 1000 440" role="group" aria-label="World map of where pieces were bought"></svg><figcaption>Farther afield</figcaption></figure><figure><svg id="nmap" viewBox="0 0 520 560" role="group" aria-label="Map of the area around Toledo"></svg><figcaption>Close to home: Ohio and Michigan</figcaption></figure></div>
+<div class="chips" id="places"></div></section>
+<section class="w sec" style="padding-top:0"><div class="hd"><h2>Year by year</h2><p>Choose a bar or a place to see the pieces</p></div><div class="years" id="years"></div>
+<div id="pick" style="margin-top:32px" aria-live="polite"><div class="hd"><h3 id="ph" style="font-size:28px"></h3><p id="pc"></p></div><div class="tiles" id="pl"></div></div></section>
+</div>
 <div data-v="inventory" hidden>
 <nav class="bar" aria-label="Filter the inventory"><div class="w" id="ibar"><button aria-pressed="true">Everything</button><button aria-pressed="false">Glass and sculpture</button><button aria-pressed="false">Art</button><button aria-pressed="false">Needs a photo</button><input id="ifind" type="search" placeholder="Search the inventory" aria-label="Search the inventory"></div></nav>
 <section class="w sec"><div class="hd"><h2>Inventory</h2><p id="in" aria-live="polite"></p></div>
@@ -147,7 +185,17 @@ footer{padding-block:28px;color:var(--soft);font-size:14px}
 dialog{width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto}
 dialog::backdrop{background:#120d0fcc}
 .dl{display:grid;grid-template-columns:1.15fr 1fr}
-.dl .p{background:#e9e6e2;display:flex;position:relative}
+.pw{background:#e9e6e2;color:#1b1517;display:flex;flex-direction:column}
+.dl .p{display:flex;position:relative;flex:1;overflow:hidden;min-height:280px}
+#di{cursor:zoom-in;transition:transform .2s}.zoom #di{transform:scale(2.6);cursor:zoom-out}.zoom{touch-action:none}
+#cap{padding:8px 12px 0;font-size:14px}
+@media(min-width:701px){.pw{position:sticky;top:0;align-self:start;height:min(720px,calc(100dvh - 24px))}.dl .p{min-height:0}#di{position:absolute;inset:0}}
+@media(max-width:700px){.dl .p{flex:none;height:62dvh}#di{position:absolute;inset:0}}
+.lbl{font:500 17px Figtree,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+#strip{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 12px}
+#strip button{flex:none;width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:3px;background:none;cursor:pointer}
+#strip button[aria-pressed=true]{border-color:#1b1517}#strip img{width:100%;height:100%;object-fit:cover;display:block}
+.more{display:inline-block;margin-top:14px;color:var(--red);font-weight:600}
 #sw{position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:#1b1517;color:#fff;cursor:pointer}
 .card .f{position:relative}.card .f em{position:absolute;left:8px;bottom:8px;background:#1b1517;color:#fff;font:500 13px/1 Figtree,sans-serif;padding:6px 8px;border-radius:3px}
 .dl .p img{width:100%;height:100%;object-fit:contain;display:block}
@@ -162,7 +210,7 @@ dialog::backdrop{background:#120d0fcc}
 @media(max-width:700px){.dl{grid-template-columns:1fr}}
 </style>
 <footer><div class="w"><p>Work in progress, December 2026. Sizes marked “about” were read from photographs. Estimated values are best guesses at what each piece would sell for today, based on sales and listings of similar work found online in December 2026. They are not an appraisal. “Sheet value” is the figure on the printed inventory, mostly a gallery appraisal from the time of purchase. Backgrounds were replaced on some photos; those pieces were not redrawn. Images marked “AI render” were generated from the real photo and may differ in small details; open the piece to see the photo itself.</p></div></footer>
-<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Close">×</button><div class="dl"><div class="p"><img id="di" alt=""><button id="sw" hidden></button></div><div class="tx"><h3 id="dt"></h3><p id="ds"></p><p id="ab"></p><dl id="dd"></dl><p id="bs"></p><nav><button id="prev">Previous</button><button id="next">Next</button></nav></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Close">×</button><div class="dl"><div class="pw"><div class="p" id="zp"><img id="di" alt="" tabindex="0"><button id="sw" hidden></button></div><p id="cap"></p><div id="strip"></div></div><div class="tx"><h3 id="dt"></h3><p id="ds"></p><p id="ab"></p><a class="more" id="by" href="#artists"></a><dl id="dd"></dl><p id="bs"></p><nav><button id="prev">Previous</button><button id="next">Next</button></nav></div></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -174,10 +222,17 @@ const isArt=p=>typeof p.k=='number',aid=p=>'A-'+String(p.k).padStart(3,'0'),apic
 const name=p=>p.a||p.t,sub=p=>p.a?p.t:(p.c||p.m);
 const paid=p=>p.p?usd(p.p)+(p.pn?' ('+p.pn+')':''):(p.pt||'Not recorded');
 const rng=p=>usd(p.lo,0)+'–'+p.hi.toLocaleString('en-US'),val=p=>p.lo?'about '+usd(p.be,0)+' ('+rng(p)+')':'Not yet estimated';
+const slug=a=>a.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const thumb=p=>isArt(p)?apic(p):p.i?'img/'+p.k+(p.r?'-render':'')+'.jpg':'';
+const tile=p=>`<button class="tile" data-k="${E(p.k)}"><span class="f">${thumb(p)?`<img loading="lazy" ${isArt(p)?'class="art"':''} src="${E(thumb(p))}" alt="">`:'<span class="d">No photo yet</span>'}</span><b>${E(isArt(p)?p.t:p.a?p.t:p.t||p.c)}</b><span class="d">${E([p.a,p.y].filter(Boolean).join(', '))}</span></button>`;
 const frame=(p,l)=>`<span class="fr ${({w:'w0',x:''})[p.q]??p.q}"><img ${l?'loading="lazy"':''} src="${apic(p)}" width="520" height="${Math.round(520/p.r)}" alt=""></span>`;
 
 const show=(p,list)=>{if(list)set=list;at=set.indexOf(p);const art=isArt(p);
- const pic=r=>{$('di').src=art?apic(p):'img/'+p.k+(p.r?r?'-render':'-photo':'')+'.jpg';$('sw').hidden=art||!p.r;$('sw').textContent=r?'AI render. See the real photo':'Real photo. See the AI render';$('sw').onclick=()=>pic(!r)};pic(true);
+ const ph=art?[[apic(p),p.q=='x'?'Photograph, in its own frame':p.h?'Photograph, frame redrawn':'Small picture from the printed inventory']]:[['img/'+p.k+(p.r?'-render':'')+'.jpg',p.r?'AI render, made from the real photo':'Main photo'],...(p.r?[['img/'+p.k+'-photo.jpg','Real photo']]:[]),...(p.mo||[])];
+ const pic=n=>{$('zp').classList.remove('zoom');$('di').src=ph[n][0];$('cap').textContent=ph[n][1]+'. Select the picture to zoom.';$('strip').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==n))};
+ $('strip').innerHTML=ph.length>1?ph.map((x,i)=>`<button aria-label="${E(x[1])}" data-n="${i}"><img loading="lazy" src="${E(x[0])}" alt=""></button>`).join(''):'';$('strip').onclick=e=>{const b=e.target.closest('button');if(b)pic(+b.dataset.n)};
+ $('sw').hidden=true;pic(0);
+ const same=[...G,...A].filter(x=>p.a&&x.a==p.a).length;$('by').hidden=same<2;$('by').textContent=`See all ${same} by ${p.a}`;$('by').onclick=e=>{e.preventDefault();$('dlg').close();location.hash='artists';setTimeout(()=>document.getElementById('m-'+slug(p.a))?.scrollIntoView(),30)};
  $('di').alt=p.t+(p.a?' by '+p.a:'');$('dt').textContent=art?p.t:name(p);$('ds').textContent=art?(p.a||'Artist not named'):p.a?p.t:'Maker unknown, or not marked';
  $('dd').innerHTML=(art?[['Price paid',paid(p)],['Framing, shipping',p.x?usd(p.x):''],['Est. value',val(p)],['Confidence',p.cf],['Sheet value',p.v?usd(p.v,0):''],['Made of',p.mt||p.m],['Kind',p.o],['Edition',p.e],['Signature',p.sg],['Framing',p.fr],['Size',p.z?p.z+' in':''],['Acquired',[p.f,p.y].filter(Boolean).join(', ')],['Note',p.u?'Crossed out on the printed inventory, so left out of the totals':''],['Catalogue',aid(p)]]
  :[['Price paid',paid(p)],['Est. value',val(p)],['Confidence',p.cf],['Studio',p.s],['Made of',p.mt||p.m],['Color',p.c],['Size',p.z],['Marks',p.sg],['Acquired',[p.f,p.y].filter(Boolean).join(', ')],['Catalogue',p.k.replace('NEW-','New ')]]).filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${E(r[1])}</dd>`).join('');
@@ -201,21 +256,45 @@ let as=[];const drawA=()=>{const s=q('afind');as=[];const orig=p=>/Original|Phot
   return `<section class="wall" style="--c:${c};--t:${t}"><div class="w"><div class="hd"><h2>${r}</h2><p>${h.length} ${h.length>1?'pieces':'piece'}</p></div><div class="hung">${h.map(p=>`<button class="pc" data-k="${p.k}" style="--z:${Math.round(z*Math.sqrt(p.r))}">${frame(p,1)}<span class="pl"><b>${E(p.t)}</b>${E(p.a||'Artist not named')}<br><i>Paid</i> ${E(p.p?usd(p.p):'not recorded')}${p.lo?'<br><i>Est. value</i> '+usd(p.be,0):''}${p.u?'<br><i>Crossed out on sheet</i>':''}</span></button>`).join('')}</div></div></section>`}).join('');
  $('an').textContent=l.length?`${l.length} pieces`:'No art matches';press('abar',akind)};
 
+/* highlights, artists, story */
+const top=['117','85','90','63','124','NEW-5','75','118','56','126','122','120'];
+let M=[],NP=null,sel='';
+const drawH=()=>{$('high').innerHTML=top.map(k=>G.find(p=>p.k==k)).filter(p=>p&&p.i).map(p=>`<button class="card" data-k="${E(p.k)}"><span class="f"><img loading="lazy" src="${E(thumb(p))}" alt="">${p.r?'<em>AI render</em>':''}</span><b>${E(name(p))}</b><span class="d">${E(sub(p))}</span></button>`).join('')};
+const drawM=bio=>{const m=new Map();[...G,...A].forEach(p=>{if(p.a)m.set(p.a,[...(m.get(p.a)||[]),p])});
+ const many=[...m].filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])),one=[...m].filter(x=>x[1].length==1).sort((a,b)=>a[0].localeCompare(b[0]));
+ $('mn').textContent=`${m.size} named artists and makers`;$('on').textContent=`${one.length} more names`;
+ $('makers').innerHTML=many.map(([a,l])=>{const paidL=sum(l,'p');return `<article class="maker" id="m-${slug(a)}"><div><h3>${E(a)}</h3><p>${E(bio[a]||l.find(p=>p.ab)?.ab||'')}</p><p class="c">${l.length} pieces in the collection${paidL?', '+usd(paidL)+' paid where recorded':''}</p></div><div class="tiles">${l.map(tile).join('')}</div></article>`}).join('');
+ $('ones').innerHTML=one.map(x=>tile(x[1][0])).join('')};
+const all=()=>[...G,...A],yr=p=>String(p.y||'');
+const choose=(key,scroll)=>{sel=key;const[t,v]=[key.slice(0,1),key.slice(2)],l=all().filter(p=>t=='p'?p.pl==v:yr(p)==v);
+ $('ph').textContent=t=='p'?v:'Acquired in '+v;$('pc').textContent=`${l.length} ${l.length==1?'piece':'pieces'}`;$('pl').innerHTML=l.map(tile).join('');
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==key));if(scroll)$('pick').scrollIntoView({behavior:'smooth'})};
+const drawS=m=>{const c={};all().forEach(p=>{if(p.pl)c[p.pl]=(c[p.pl]||0)+1});
+ const pins=(pts,extra)=>Object.entries(pts).map(([n,[x,y]])=>{const k=n=='Toledo and Detroit'?Object.keys(m.np).reduce((t,q)=>t+(c[q]||0),0):c[n];if(!k)return'';const near=n=='Toledo and Detroit';
+  return `<g class="pin" role="button" tabindex="0" ${near?'data-near="1"':`data-s="p:${E(n)}" aria-pressed="false"`} aria-label="${E(n)}, ${k} pieces"><circle cx="${x}" cy="${y}" r="${(5+Math.sqrt(k)*2.2)*extra}"><title>${E(n)}: ${k} pieces</title></circle></g>`}).join('');
+ $('wmap').innerHTML=`<path class="land" d="${m.world}"/>`+pins(m.wp,1.1);
+ $('nmap').innerHTML=`<path class="land" d="${m.near}"/><path d="${m.nl}" fill="none" stroke="var(--soft)" stroke-width="1"/>`+pins(m.np,1.2)+Object.entries(m.np).filter(([n])=>c[n]).map(([n,[x,y]])=>{const t=n=='Toledo area'?'Toledo':n.split(',')[0],[dx,dy,an]=({'Toledo area':[24,6,'start'],'Novi, MI':[-20,-2,'end'],'Plymouth, MI':[2,28,'middle'],'Southfield, MI':[14,-6,'start'],'Wyandotte, MI':[14,6,'start'],'Brighton, MI':[0,-14,'middle'],'Monroe, MI':[14,6,'start'],'Grand Rapids, OH':[-12,6,'end'],'Bowling Green, OH':[16,6,'start']})[n]||[12,6,'start'];return `<text class="lbl" x="${x+dx}" y="${y+dy}" text-anchor="${an}">${t}</text>`}).join('');
+ const placed=Object.values(c).reduce((a,b)=>a+b,0);$('pn').textContent=`${placed} pieces can be placed; the rest were gifts or have no source recorded`;
+ $('places').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([n,k])=>`<button data-s="p:${E(n)}" aria-pressed="false">${E(n)} (${k})</button>`).join('');
+ const y={};all().forEach(p=>{if(/^\d{4}$/.test(yr(p)))y[yr(p)]=(y[yr(p)]||0)+1});const ys=Object.keys(y).map(Number),max=Math.max(...Object.values(y));let h='';
+ for(let n=Math.min(...ys);n<=Math.max(...ys);n++){const k=y[n]||0;h+=`<button data-s="y:${n}" aria-pressed="false" aria-label="${n}, ${k} pieces" ${k?'':'disabled'}>${k||''}<i style="height:${k/max*140}px"></i><span>${n}</span></button>`}
+ $('years').innerHTML=h;choose('p:'+Object.keys(c).sort((a,b)=>c[b]-c[a])[0])};
+
 /* inventory */
 const cols=['No.','Piece','Type','Year','Paid','Value','Wall or status'];
 const rowOf=p=>isArt(p)?[aid(p),name(p),p.m,p.y||'',p.p||0,p.be||0,p.w+(p.u?', crossed out on sheet':'')]:[p.k.replace('NEW-','New '),name(p),p.t,p.y||'',p.p||0,p.be||0,p.i?'Photographed':'Needs a photo'];
-const drawI=()=>{const s=q('ifind'),l=[...G,...A].filter(p=>(ikind=='Everything'||(ikind=='Art'?isArt(p):ikind=='Needs a photo'?isArt(p)||!p.i:!isArt(p)))&&has(p,s)).map(p=>[p,rowOf(p)]);
+const drawI=()=>{const s=q('ifind'),l=[...G,...A].filter(p=>(ikind=='Everything'||(ikind=='Art'?isArt(p):ikind=='Needs a photo'?(isArt(p)?!p.h:!p.i):!isArt(p)))&&has(p,s)).map(p=>[p,rowOf(p)]);
  const[c,d]=srt;l.sort((a,b)=>{const x=a[1][c],y=b[1][c];return d*(typeof x=='number'?x-y:String(x).localeCompare(y,'en',{numeric:true}))});
  $('ih').innerHTML=cols.map((h,i)=>`<th aria-sort="${i==c?d>0?'ascending':'descending':'none'}"><button data-c="${i}">${h}${i==c?d>0?' ↑':' ↓':''}</button></th>`).join('');
  $('ib').innerHTML=l.map(([p,r])=>{const o=isArt(p)||p.i,two=p.a?p.t:'';return `<tr>${[E(r[0]),(o?`<button data-k="${E(p.k)}">${E(r[1])}</button>`:E(r[1]))+(two?`<small>${E(two)}</small>`:''),E(p.mt||p.m||p.g),E(r[3]),p.p?usd(p.p):E(p.pt||''),p.lo?usd(p.be,0):'',E(r[6])].map((x,i)=>`<td data-l="${cols[i]}">${x}</td>`).join('')}</tr>`}).join('');
  $('in').textContent=`${l.length} pieces, ${usd(sum(l.map(r=>r[0]).filter(p=>!p.u),'p')+(l.some(r=>r[0].k=='33')?16:0)+(l.some(r=>r[0].k=='34')?16:0))} paid where recorded`;press('ibar',ikind)};
 
-const route=()=>{const h=location.hash.slice(1),v=['glass','art','inventory'].includes(h)?h:'home';document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!=v);
+const route=()=>{const h=location.hash.slice(1),v=['glass','art','artists','story','inventory'].includes(h)?h:'home';document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!=v);
  document.querySelectorAll('#nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 const line=[['81',13],['117',12],['90',4],['NEW-5',20.5],['124',9],['122',6,1],['85',12.25,1]],hang=[[61,14],[60,21],[51,13],[31,14.5,1],[52,20,1]];
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
-Promise.all([get('pieces.json?v=1798488862'),get('art.json?v=1798488862')]).then(([g,a])=>{
+Promise.all([get('pieces.json?v=1798490074'),get('art.json?v=1798490074'),get('artists.json?v=1798490074'),get('map.json?v=1798490074')]).then(([g,a,bio,geo])=>{
  G=g.map((p,i)=>[order(p),i,p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(r=>r[2]);A=a;
  $('find').insertAdjacentHTML('beforebegin',['All','Glass','Ceramic','Sculpture and other'].map(c=>`<button>${c}</button>`).join(''));
  $('row').innerHTML=line.map(([k,h,x])=>`<button data-k="${k}" ${x?'class="x"':''} style="--h:${h}"><img src="img/cut-${k}.webp" alt=""></button>`).join('');
@@ -226,9 +305,9 @@ Promise.all([get('pieces.json?v=1798488862'),get('art.json?v=1798488862')]).then
  const est=l=>usd(sum(l,'be'),0),lh=l=>`${usd(sum(l,'lo'),0)}–${sum(l,'hi').toLocaleString('en-US')}`,ae=L.filter(p=>p.lo);
  $('sum').innerHTML=st(usd(gt),`Paid for the ${gp.length+2} pieces with a recorded price`)+st(est(v),`Best estimate today for ${v.length} pieces (range ${lh(v)})`);$('sum').hidden=false;
  $('asum').innerHTML=st(usd(sum(ap,'p')),`Paid for the ${ap.length} pictures with a recorded price`)+st(usd(sum(L,'x')),'Framing and shipping on top')+st(est(ae),`Best estimate today for ${ae.length} pictures (range ${lh(ae)})`);
- $('all').innerHTML=st(G.length+A.length,'Pieces catalogued')+st(usd(gt+sum(ap,'p')),'Paid where a price was recorded')+st(est([...v,...ae]),`Best estimate today (range ${lh([...v,...ae])})`)+st(ph+' of '+G.length,'Glass and sculpture photographed')+st('0 of '+A.length,'Art photographed at full size');
+ $('all').innerHTML=st(G.length+A.length,'Pieces catalogued')+st(usd(gt+sum(ap,'p')),'Paid where a price was recorded')+st(est([...v,...ae]),`Best estimate today (range ${lh([...v,...ae])})`)+st(ph+' of '+G.length,'Glass and sculpture photographed')+st(A.filter(p=>p.h).length+' of '+A.length,'Art photographed');
  $('hg').textContent=`${G.length} pieces of art glass, ceramics and sculpture, ${ph} photographed so far.`;$('ha').textContent=`${A.length} paintings, prints and textiles, hung wall by wall.`;
- drawG();drawA();drawI()}).catch(()=>{for(const i of['n','an','in'])$(i).textContent='The collection did not load. Refresh to try again.'});
+ drawG();drawA();drawI();drawH();drawM(bio);drawS(geo)}).catch(()=>{for(const i of['n','an','in'])$(i).textContent='The collection did not load. Refresh to try again.'});
 const bar=(id,f,fn)=>{$(id).onclick=e=>{if(e.target.tagName=='BUTTON'){fn(e.target.textContent);f()}}};
 bar('bar',drawG,v=>cat=v);bar('abar',drawA,v=>akind=v);bar('ibar',drawI,v=>ikind=v);
 $('find').oninput=drawG;$('afind').oninput=drawA;$('ifind').oninput=drawI;
@@ -237,6 +316,12 @@ $('walls').onclick=e=>{const c=e.target.closest('.pc');if(c)show(as.find(p=>p.k=
 $('ih').onclick=e=>{const c=e.target.dataset.c;if(c!=null){srt=[+c,srt[0]==c?-srt[1]:c>3&&c<6?-1:1];drawI()}};
 $('ib').onclick=e=>{const k=e.target.dataset.k;if(k){const l=[...$('ib').querySelectorAll('button')].map(b=>[...G,...A].find(p=>p.k==b.dataset.k));show(l.find(p=>p.k==k),l)}};
 const go=n=>show(set[(at+n+set.length)%set.length]);
+document.querySelector('main').addEventListener('click',e=>{const t=e.target.closest('.tile,#high .card');if(t){const l=[...t.parentElement.children].map(b=>all().find(p=>p.k==b.dataset.k)),p=all().find(p=>p.k==t.dataset.k);show(p,l);return}
+ const b=e.target.closest('[data-s]');if(b)choose(b.dataset.s,!b.closest('.years'));if(e.target.closest('[data-near]'))$('nmap').scrollIntoView({behavior:'smooth',block:'center'})});
+document.querySelector('main').addEventListener('keydown',e=>{const b=e.target.closest('.pin');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+const aim=e=>{const b=$('zp').getBoundingClientRect();$('di').style.transformOrigin=`${(e.clientX-b.left)/b.width*100}% ${(e.clientY-b.top)/b.height*100}%`};
+$('di').onclick=e=>{aim(e);$('zp').classList.toggle('zoom')};$('di').onkeydown=e=>{if(e.key=='Enter')$('zp').classList.toggle('zoom')};
+$('zp').onpointermove=e=>{if($('zp').classList.contains('zoom'))aim(e)};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('x').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 $('dlg').onkeydown=e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)};
