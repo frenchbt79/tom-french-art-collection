@@ -29,14 +29,14 @@ button,input{font:inherit;color:inherit}
 .nav div{display:flex;gap:4px 22px;flex-wrap:wrap}
 .nav div a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
 .nav div a[aria-current]{border-color:var(--red);font-weight:600}
-.fr{display:block;line-height:0;box-shadow:0 2px 3px #0005,0 12px 18px -4px #0006;position:relative}
+.fr{display:block;line-height:0;box-shadow:0 1px 2px #0003,0 22px 30px -18px #0007;position:relative}
 .fr img{display:block;width:100%;height:auto}
-.g,.b,.w0,.s{padding:4.5%}
-.g{background:linear-gradient(135deg,#f0dca4,#a9813a 38%,#e0c277 62%,#7d5b22)}
-.b{background:linear-gradient(135deg,#4a4341,#1b1716 45%,#322c2a)}
-.w0{background:linear-gradient(135deg,#94694a,#573823 45%,#7d563a)}
-.s{background:linear-gradient(135deg,#eee,#999 45%,#d5d5d2)}
-.g img,.b img,.w0 img,.s img{box-shadow:0 0 0 1px #0004}
+.g,.b,.w0,.s{padding:1.8%}
+.g{background:#b0915a}
+.b{background:#221e1d}
+.w0{background:#664430}
+.s{background:#bdbdb9}
+.g img,.b img,.w0 img,.s img{box-shadow:0 0 0 1px #0003}
 .n{background:#fff;padding:2.5%}
 </style></head><body>
 <header class="w nav"><b><a href="#home">Tom French Art Collection</a></b><div id="nav"><a href="#glass">Glass and sculpture</a><a href="#art">Art</a><a href="#artists">Artists</a><a href="#story">The story</a><a href="#inventory">Inventory</a></div></header>
@@ -93,7 +93,7 @@ h1{font-size:clamp(36px,5.2vw,64px);max-width:15ch}
 <p class="cap">The glass is shown roughly to scale; the red teardrop stands about 20½ inches. Choose any piece to see more.</p>
 </div></div>
 <section class="w sec" style="padding-bottom:0"><div class="hd"><h2>Highlights</h2><p>Twelve to see first</p></div><div class="high" id="high"></div><div style="height:clamp(32px,5vw,64px)"></div></section>
-<div class="duo"><a href="#glass"><strong>Glass and sculpture</strong><span id="hg">Art glass, ceramics and sculpture, one by one.</span></a><a href="#art"><strong>Art on the walls</strong><span id="ha">Paintings and prints, hung wall by wall.</span></a></div>
+<div class="duo"><a href="#glass"><strong>Glass and sculpture</strong><span id="hg">Art glass, ceramics and sculpture, one by one.</span></a><a href="#art"><strong>Art on the walls</strong><span id="ha">Paintings and prints, shown on a white gallery wall.</span></a></div>
 <section class="w sec"><div class="hd"><h2>The collection in figures</h2></div><div class="sum" id="all" style="margin:0"></div></section>
 </div>
 
@@ -111,19 +111,18 @@ h1{font-size:clamp(36px,5.2vw,64px);max-width:15ch}
 </div>
 
 <style>
-.wall{position:relative;color:var(--t);background:radial-gradient(90% 75% at 50% 0,#ffffff2e,transparent 70%),var(--c);padding-top:clamp(28px,4vw,52px)}
-.wall::after{content:"";display:block;height:52px;margin-top:clamp(28px,4vw,48px);background:linear-gradient(#fdfcfa 0 17px,#cfc8c0 17px 20px,#7a5236 20px,#5f3e28)}
-.wall .hd p{color:inherit}
-.hung{display:flex;flex-wrap:wrap;gap:clamp(24px,3.4vw,46px) clamp(18px,3.4vw,52px);justify-content:center;align-items:center}
-.pc{border:0;background:none;padding:0;cursor:pointer;width:min(calc(var(--z)*1px),calc(var(--z)*.22vw + 78px),86vw);text-align:left}
-.pc .fr{transition:transform .3s}.pc:hover .fr{transform:translateY(-4px)}
-.pl{display:block;background:#fff;color:#1b1517;margin:18px auto 0;padding:8px 10px;font-size:13px;line-height:1.35;width:max-content;max-width:max(100%,136px);box-shadow:0 1px 3px #0005}
-@media(max-width:560px){.hung{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px;align-items:center}.pc{width:100%}.pl{max-width:100%;margin-top:12px;overflow-wrap:break-word}}
-.pl b{display:block;font-weight:600}.pl i{font-style:normal;color:#5d5255}
+.gal{color:#1b1517;background:radial-gradient(120% 60% at 50% 0,#fff,#f6f5f2 75%);padding-top:clamp(48px,7vw,104px)}
+.gal::after{content:"";display:block;height:72px;margin-top:clamp(48px,7vw,104px);background:linear-gradient(#fff 0 10px,#d9d6d1 10px 11px,#c4beb6 11px,#d3cec7)}
+.hung{display:flex;flex-wrap:wrap;gap:clamp(56px,6vw,96px) clamp(36px,5vw,88px);justify-content:center;align-items:center;max-width:1500px;margin:auto;padding-inline:clamp(20px,5vw,72px)}
+.pc{border:0;background:none;padding:0;cursor:pointer;width:min(calc(var(--z)*1px),86vw);text-align:left;color:inherit}
+.pc .fr{transition:transform .3s,box-shadow .3s}.pc:hover .fr{transform:translateY(-4px);box-shadow:0 1px 2px #0003,0 30px 36px -20px #0007}
+.pl{display:block;margin:20px auto 0;font-size:13px;line-height:1.45;max-width:230px;text-align:center;overflow-wrap:break-word}
+.pl b{display:block;font:500 16px/1.3 "Bodoni Moda",Didot,Georgia,serif}.pl i{display:block;font-style:normal;color:#6f6769}
+@media(max-width:560px){.hung{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px;align-items:center;padding-inline:16px}.pc{width:100%}}
 </style>
 <div data-v="art" hidden>
 <nav class="bar" aria-label="Filter the art"><div class="w" id="abar"><button aria-pressed="true">All</button><button aria-pressed="false">Originals</button><button aria-pressed="false">Prints</button><input id="afind" type="search" placeholder="Search artist, title or place" aria-label="Search the art"></div></nav>
-<section class="w sec" style="padding-bottom:28px"><div class="hd"><h2>Art on the walls</h2><p id="an" aria-live="polite">Loading the art…</p></div><div class="sum" id="asum" style="margin:0"></div><p style="color:var(--soft);font-size:15px;margin-top:16px;max-width:70ch">These are the pictures photographed so far, along with small ones taken from the printed inventory until the rest are photographed. Some frames are redrawn. Sizes on the wall are not to scale.</p></section>
+<section class="w sec" style="padding-bottom:28px"><div class="hd"><h2>Art on the walls</h2><p id="an" aria-live="polite">Loading the art…</p></div><div class="sum" id="asum" style="margin:0"></div><p style="color:var(--soft);font-size:15px;margin-top:16px;max-width:70ch">Photographed pictures hang first, followed by small ones from the printed inventory until the rest are photographed. Some frames are redrawn. Sizes are approximate.</p></section>
 <div id="walls"></div>
 </div>
 
@@ -224,7 +223,9 @@ const paid=p=>p.p?usd(p.p)+(p.pn?' ('+p.pn+')':''):(p.pt||'Not recorded');
 const rng=p=>usd(p.lo,0)+'–'+p.hi.toLocaleString('en-US'),val=p=>p.lo?'about '+usd(p.be,0)+' ('+rng(p)+')':'Not yet estimated';
 const slug=a=>a.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const thumb=p=>isArt(p)?apic(p):p.i?'img/'+p.k+(p.r?'-render':'')+'.jpg':'';
-const tile=p=>`<button class="tile" data-k="${E(p.k)}"><span class="f">${thumb(p)?`<img loading="lazy" ${isArt(p)?'class="art"':''} src="${E(thumb(p))}" alt="">`:'<span class="d">No photo yet</span>'}</span><b>${E(isArt(p)?p.t:p.a?p.t:p.t||p.c)}</b><span class="d">${E([p.a,p.y].filter(Boolean).join(', '))}</span></button>`;
+const money=p=>`<span class="d">${p.p?'Paid '+usd(p.p,0):'Price paid not recorded'}${p.lo?' · Worth about '+usd(p.be,0):''}</span>`;
+const totals=l=>{const a=l.filter(p=>!p.u),c=sum(a,'p'),v=sum(a.filter(p=>p.lo),'be');return (c?' · '+usd(c,0)+' paid':'')+(v?' · worth about '+usd(v,0):'')};
+const tile=p=>`<button class="tile" data-k="${E(p.k)}"><span class="f">${thumb(p)?`<img loading="lazy" ${isArt(p)?'class="art"':''} src="${E(thumb(p))}" alt="">`:'<span class="d">No photo yet</span>'}</span><b>${E(isArt(p)?p.t:p.a?p.t:p.t||p.c)}</b><span class="d">${E([p.a,p.y].filter(Boolean).join(', '))}</span>${money(p)}</button>`;
 const frame=(p,l)=>`<span class="fr ${({w:'w0',x:''})[p.q]??p.q}"><img ${l?'loading="lazy"':''} src="${apic(p)}" width="520" height="${Math.round(520/p.r)}" alt=""></span>`;
 
 const show=(p,list)=>{if(list)set=list;at=set.indexOf(p);const art=isArt(p);
@@ -249,17 +250,17 @@ let gs=[];const drawG=()=>{const s=q('find'),ok=p=>(cat=='All'||p.g==cat)&&has(p
  $('wn').textContent=`${w.length} more in the catalogue`;$('wait').hidden=!w.length;press('bar',cat)};
 
 /* art */
-const rooms=[['Teal wall','#23434a','#fff'],['Sand wall','#d8c7aa','#1b1517'],['Yellow wall','#e9cf7c','#1b1517'],['Brick wall','#8d4638','#fff'],['Blue wall','#43546f','#fff'],['Sage wall','#b7c6bd','#1b1517'],['Rose wall','#d9bfc0','#1b1517'],['Plum wall','#3d3543','#fff'],['Stone wall','#d9d6d1','#1b1517'],['Walnut wall','#5b4536','#fff'],['Slate wall','#8b979b','#14110f']];
+const wid=p=>{const m=String(p.z||'').match(/([\d.½]+)\s*[x×]\s*([\d.½]+)/);return Math.round(m?Math.min(430,Math.max(180,parseFloat(m[2])*14)):(p.h?250:140)*Math.sqrt(p.r))};
 let as=[];const drawA=()=>{const s=q('afind');as=[];const orig=p=>/Original|Photograph|Not stated/.test(p.o);
  const l=A.filter(p=>(akind=='All'||(akind=='Prints')!=orig(p))&&has(p,s));
- $('walls').innerHTML=rooms.map(([r,c,t])=>{const h=l.filter(p=>p.w==r);if(!h.length)return'';as.push(...h);const z=h.length<4?330:h.length<8?250:190;
-  return `<section class="wall" style="--c:${c};--t:${t}"><div class="w"><div class="hd"><h2>${r}</h2><p>${h.length} ${h.length>1?'pieces':'piece'}</p></div><div class="hung">${h.map(p=>`<button class="pc" data-k="${p.k}" style="--z:${Math.round(z*Math.sqrt(p.r))}">${frame(p,1)}<span class="pl"><b>${E(p.t)}</b>${E(p.a||'Artist not named')}<br><i>Paid</i> ${E(p.p?usd(p.p):'not recorded')}${p.lo?'<br><i>Est. value</i> '+usd(p.be,0):''}${p.u?'<br><i>Crossed out on sheet</i>':''}</span></button>`).join('')}</div></div></section>`}).join('');
+ const h=[...l].sort((a,b)=>(b.h?1:0)-(a.h?1:0)||String(a.a||'~').localeCompare(String(b.a||'~'))||a.k-b.k);as.push(...h);
+ $('walls').innerHTML=h.length?`<section class="gal"><div class="hung">${h.map(p=>`<button class="pc" data-k="${p.k}" style="--z:${wid(p)}">${frame(p,1)}<span class="pl"><b>${E(p.t)}</b>${E(p.a||'Artist not named')}<i>${[p.p?'Paid '+usd(p.p,0):'',p.lo?'Value '+usd(p.be,0):'',p.fa!=null&&p.lo?usd(p.be+p.fa,0)+' framed':''].filter(Boolean).join(' · ')}</i>${p.u?'<i>Crossed out on sheet</i>':''}</span></button>`).join('')}</div></section>`:'';
  $('an').textContent=l.length?`${l.length} pieces`:'No art matches';press('abar',akind)};
 
 /* highlights, artists, story */
 const top=['117','85','90','63','124','NEW-5','75','118','56','126','122','120'];
 let M=[],NP=null,sel='';
-const drawH=()=>{$('high').innerHTML=top.map(k=>G.find(p=>p.k==k)).filter(p=>p&&p.i).map(p=>`<button class="card" data-k="${E(p.k)}"><span class="f"><img loading="lazy" src="${E(thumb(p))}" alt="">${p.r?'<em>AI render</em>':''}</span><b>${E(name(p))}</b><span class="d">${E(sub(p))}</span></button>`).join('')};
+const drawH=()=>{$('high').innerHTML=top.map(k=>G.find(p=>p.k==k)).filter(p=>p&&p.i).map(p=>`<button class="card" data-k="${E(p.k)}"><span class="f"><img loading="lazy" src="${E(thumb(p))}" alt="">${p.r?'<em>AI render</em>':''}</span><b>${E(name(p))}</b><span class="d">${E(sub(p))}</span>${money(p)}</button>`).join('')};
 const drawM=bio=>{const m=new Map();[...G,...A].forEach(p=>{if(p.a)m.set(p.a,[...(m.get(p.a)||[]),p])});
  const many=[...m].filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])),one=[...m].filter(x=>x[1].length==1).sort((a,b)=>a[0].localeCompare(b[0]));
  $('mn').textContent=`${m.size} named artists and makers`;$('on').textContent=`${one.length} more names`;
@@ -267,7 +268,7 @@ const drawM=bio=>{const m=new Map();[...G,...A].forEach(p=>{if(p.a)m.set(p.a,[..
  $('ones').innerHTML=one.map(x=>tile(x[1][0])).join('')};
 const all=()=>[...G,...A],yr=p=>String(p.y||'');
 const choose=(key,scroll)=>{sel=key;const[t,v]=[key.slice(0,1),key.slice(2)],l=all().filter(p=>t=='p'?p.pl==v:yr(p)==v);
- $('ph').textContent=t=='p'?v:'Acquired in '+v;$('pc').textContent=`${l.length} ${l.length==1?'piece':'pieces'}`;$('pl').innerHTML=l.map(tile).join('');
+ $('ph').textContent=t=='p'?v:'Acquired in '+v;$('pc').textContent=`${l.length} ${l.length==1?'piece':'pieces'}`+totals(l);$('pl').innerHTML=l.map(tile).join('');
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==key));if(scroll)$('pick').scrollIntoView({behavior:'smooth'})};
 const drawS=m=>{const c={};all().forEach(p=>{if(p.pl)c[p.pl]=(c[p.pl]||0)+1});
  const pins=(pts,extra)=>Object.entries(pts).map(([n,[x,y]])=>{const k=n=='Toledo and Detroit'?Object.keys(m.np).reduce((t,q)=>t+(c[q]||0),0):c[n];if(!k)return'';const near=n=='Toledo and Detroit';
@@ -281,8 +282,8 @@ const drawS=m=>{const c={};all().forEach(p=>{if(p.pl)c[p.pl]=(c[p.pl]||0)+1});
  $('years').innerHTML=h;choose('p:'+Object.keys(c).sort((a,b)=>c[b]-c[a])[0])};
 
 /* inventory */
-const cols=['No.','Piece','Type','Year','Paid','Value','Wall or status'];
-const rowOf=p=>isArt(p)?[aid(p),name(p),p.m,p.y||'',p.p||0,p.be||0,p.w+(p.u?', crossed out on sheet':'')]:[p.k.replace('NEW-','New '),name(p),p.t,p.y||'',p.p||0,p.be||0,p.i?'Photographed':'Needs a photo'];
+const cols=['No.','Piece','Type','Year','Paid','Value','Status'];
+const rowOf=p=>isArt(p)?[aid(p),name(p),p.m,p.y||'',p.p||0,p.be||0,(p.h?'Photographed':'Needs a photo')+(p.u?', crossed out on sheet':'')]:[p.k.replace('NEW-','New '),name(p),p.t,p.y||'',p.p||0,p.be||0,p.i?'Photographed':'Needs a photo'];
 const drawI=()=>{const s=q('ifind'),l=[...G,...A].filter(p=>(ikind=='Everything'||(ikind=='Art'?isArt(p):ikind=='Needs a photo'?(isArt(p)?!p.h:!p.i):!isArt(p)))&&has(p,s)).map(p=>[p,rowOf(p)]);
  const[c,d]=srt;l.sort((a,b)=>{const x=a[1][c],y=b[1][c];return d*(typeof x=='number'?x-y:String(x).localeCompare(y,'en',{numeric:true}))});
  $('ih').innerHTML=cols.map((h,i)=>`<th aria-sort="${i==c?d>0?'ascending':'descending':'none'}"><button data-c="${i}">${h}${i==c?d>0?' ↑':' ↓':''}</button></th>`).join('');
@@ -294,7 +295,7 @@ const route=()=>{const h=location.hash.slice(1),v=['glass','art','artists','stor
 addEventListener('hashchange',route);route();
 const line=[['81',13],['117',12],['90',4],['NEW-5',20.5],['124',9],['122',6,1],['85',12.25,1]],hang=[[61,14],[60,21],[51,13],[31,14.5,1],[52,20,1]];
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
-Promise.all([get('pieces.json?v=1798490074'),get('art.json?v=1798490074'),get('artists.json?v=1798490074'),get('map.json?v=1798490074')]).then(([g,a,bio,geo])=>{
+Promise.all([get('pieces.json?v=1798490999'),get('art.json?v=1798490999'),get('artists.json?v=1798490999'),get('map.json?v=1798490999')]).then(([g,a,bio,geo])=>{
  G=g.map((p,i)=>[order(p),i,p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(r=>r[2]);A=a;
  $('find').insertAdjacentHTML('beforebegin',['All','Glass','Ceramic','Sculpture and other'].map(c=>`<button>${c}</button>`).join(''));
  $('row').innerHTML=line.map(([k,h,x])=>`<button data-k="${k}" ${x?'class="x"':''} style="--h:${h}"><img src="img/cut-${k}.webp" alt=""></button>`).join('');
@@ -306,7 +307,7 @@ Promise.all([get('pieces.json?v=1798490074'),get('art.json?v=1798490074'),get('a
  $('sum').innerHTML=st(usd(gt),`Paid for the ${gp.length+2} pieces with a recorded price`)+st(est(v),`Best estimate today for ${v.length} pieces (range ${lh(v)})`);$('sum').hidden=false;
  $('asum').innerHTML=st(usd(sum(ap,'p')),`Paid for the ${ap.length} pictures with a recorded price`)+st(usd(sum(L,'x')),'Framing and shipping on top')+st(est(ae),`Best estimate today for ${ae.length} pictures (range ${lh(ae)})`);
  $('all').innerHTML=st(G.length+A.length,'Pieces catalogued')+st(usd(gt+sum(ap,'p')),'Paid where a price was recorded')+st(est([...v,...ae]),`Best estimate today (range ${lh([...v,...ae])})`)+st(ph+' of '+G.length,'Glass and sculpture photographed')+st(A.filter(p=>p.h).length+' of '+A.length,'Art photographed');
- $('hg').textContent=`${G.length} pieces of art glass, ceramics and sculpture, ${ph} photographed so far.`;$('ha').textContent=`${A.length} paintings, prints and textiles, hung wall by wall.`;
+ $('hg').textContent=`${G.length} pieces of art glass, ceramics and sculpture, ${ph} photographed so far.`;$('ha').textContent=`${A.length} paintings, prints and textiles, shown on a white gallery wall.`;
  drawG();drawA();drawI();drawH();drawM(bio);drawS(geo)}).catch(()=>{for(const i of['n','an','in'])$(i).textContent='The collection did not load. Refresh to try again.'});
 const bar=(id,f,fn)=>{$(id).onclick=e=>{if(e.target.tagName=='BUTTON'){fn(e.target.textContent);f()}}};
 bar('bar',drawG,v=>cat=v);bar('abar',drawA,v=>akind=v);bar('ibar',drawI,v=>ikind=v);
