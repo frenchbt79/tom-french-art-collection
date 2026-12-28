@@ -215,7 +215,7 @@ const route=()=>{const h=location.hash.slice(1),v=['glass','art','inventory'].in
 addEventListener('hashchange',route);route();
 const line=[['81',13],['117',12],['90',4],['NEW-5',20.5],['124',9],['122',6,1],['85',12.25,1]],hang=[[61,14],[60,21],[51,13],[31,14.5,1],[52,20,1]];
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
-Promise.all([get('pieces.json?v=1798488290'),get('art.json?v=1798488290')]).then(([g,a])=>{
+Promise.all([get('pieces.json?v=1798488862'),get('art.json?v=1798488862')]).then(([g,a])=>{
  G=g.map((p,i)=>[order(p),i,p]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(r=>r[2]);A=a;
  $('find').insertAdjacentHTML('beforebegin',['All','Glass','Ceramic','Sculpture and other'].map(c=>`<button>${c}</button>`).join(''));
  $('row').innerHTML=line.map(([k,h,x])=>`<button data-k="${k}" ${x?'class="x"':''} style="--h:${h}"><img src="img/cut-${k}.webp" alt=""></button>`).join('');
