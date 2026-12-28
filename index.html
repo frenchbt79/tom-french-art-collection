@@ -154,14 +154,15 @@ dialog::backdrop{background:#120d0fcc}
 .dl .tx{padding:clamp(20px,3vw,40px)}
 .dl h3{font-size:clamp(26px,3.4vw,38px);padding-right:52px}
 .dl dl{margin:22px 0 0;display:grid;grid-template-columns:92px 1fr;gap:9px 14px}
+#ab{margin-top:16px}#bs{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}#bs b{display:block;color:var(--ink);font-weight:600}#bs a{color:var(--red)}
 .dl dt{color:var(--soft)}.dl dd{margin:0}
 .dl nav{display:flex;gap:8px;margin-top:26px}
 .dl nav button,#x{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:0 16px;cursor:pointer}
 #x{position:absolute;top:12px;right:12px;padding:0;font-size:22px}
 @media(max-width:700px){.dl{grid-template-columns:1fr}}
 </style>
-<footer><div class="w"><p>Work in progress, December 2026. Sizes marked “about” were read from photographs. Estimated values for glass are rough resale ranges based on comparable sales and listings found in December 2026, not an appraisal. Values for art are the figures written on the printed inventory, mostly cruise-gallery appraisals from the time of purchase, and have not been checked against today’s market. Backgrounds were replaced on some photos; those pieces were not redrawn. Images marked “AI render” were generated from the real photo and may differ in small details; open the piece to see the photo itself.</p></div></footer>
-<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Close">×</button><div class="dl"><div class="p"><img id="di" alt=""><button id="sw" hidden></button></div><div class="tx"><h3 id="dt"></h3><p id="ds"></p><dl id="dd"></dl><nav><button id="prev">Previous</button><button id="next">Next</button></nav></div></div></dialog>
+<footer><div class="w"><p>Work in progress, December 2026. Sizes marked “about” were read from photographs. Estimated values are best guesses at what each piece would sell for today, based on sales and listings of similar work found online in December 2026. They are not an appraisal. “Sheet value” is the figure on the printed inventory, mostly a gallery appraisal from the time of purchase. Backgrounds were replaced on some photos; those pieces were not redrawn. Images marked “AI render” were generated from the real photo and may differ in small details; open the piece to see the photo itself.</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Close">×</button><div class="dl"><div class="p"><img id="di" alt=""><button id="sw" hidden></button></div><div class="tx"><h3 id="dt"></h3><p id="ds"></p><p id="ab"></p><dl id="dd"></dl><p id="bs"></p><nav><button id="prev">Previous</button><button id="next">Next</button></nav></div></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -172,14 +173,15 @@ const has=(p,q)=>!q||Object.values(p).join(' ').toLowerCase().includes(q),q=id=>
 const isArt=p=>typeof p.k=='number',aid=p=>'A-'+String(p.k).padStart(3,'0'),apic=p=>'art/'+String(p.k).padStart(3,'0')+'.jpg';
 const name=p=>p.a||p.t,sub=p=>p.a?p.t:(p.c||p.m);
 const paid=p=>p.p?usd(p.p)+(p.pn?' ('+p.pn+')':''):(p.pt||'Not recorded');
-const val=p=>isArt(p)?(p.v?usd(p.v,0):'Not on the sheet'):p.lo?usd(p.lo,0)+'–'+p.hi.toLocaleString('en-US')+(p.vn?' ('+p.vn+')':''):'Not yet estimated';
+const rng=p=>usd(p.lo,0)+'–'+p.hi.toLocaleString('en-US'),val=p=>p.lo?'about '+usd(p.be,0)+' ('+rng(p)+')':'Not yet estimated';
 const frame=(p,l)=>`<span class="fr ${({w:'w0',x:''})[p.q]??p.q}"><img ${l?'loading="lazy"':''} src="${apic(p)}" width="520" height="${Math.round(520/p.r)}" alt=""></span>`;
 
 const show=(p,list)=>{if(list)set=list;at=set.indexOf(p);const art=isArt(p);
  const pic=r=>{$('di').src=art?apic(p):'img/'+p.k+(p.r?r?'-render':'-photo':'')+'.jpg';$('sw').hidden=art||!p.r;$('sw').textContent=r?'AI render. See the real photo':'Real photo. See the AI render';$('sw').onclick=()=>pic(!r)};pic(true);
- $('di').alt=p.t+(p.a?' by '+p.a:'');$('dt').textContent=art?p.t:name(p);$('ds').textContent=art?(p.a||'Artist not named'):p.a?p.t:'Maker not yet identified';
- $('dd').innerHTML=(art?[['Price paid',paid(p)],['Framing, shipping',p.x?usd(p.x):''],['Sheet value',val(p)],['Medium',p.m],['Kind',p.o],['Edition',p.e],['Signature',p.sg],['Framing',p.fr],['Size',p.z?p.z+' in':''],['Acquired',[p.f,p.y].filter(Boolean).join(', ')],['Note',p.u?'Crossed out on the printed inventory, so left out of the totals':''],['Catalogue',aid(p)]]
- :[['Price paid',paid(p)],['Est. value',val(p)],['Studio',p.s],['Material',p.m],['Color',p.c],['Size',p.z],['Marks',p.sg],['Acquired',[p.f,p.y].filter(Boolean).join(', ')],['Catalogue',p.k.replace('NEW-','New ')]]).filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${E(r[1])}</dd>`).join('');
+ $('di').alt=p.t+(p.a?' by '+p.a:'');$('dt').textContent=art?p.t:name(p);$('ds').textContent=art?(p.a||'Artist not named'):p.a?p.t:'Maker unknown, or not marked';
+ $('dd').innerHTML=(art?[['Price paid',paid(p)],['Framing, shipping',p.x?usd(p.x):''],['Est. value',val(p)],['Confidence',p.cf],['Sheet value',p.v?usd(p.v,0):''],['Made of',p.mt||p.m],['Kind',p.o],['Edition',p.e],['Signature',p.sg],['Framing',p.fr],['Size',p.z?p.z+' in':''],['Acquired',[p.f,p.y].filter(Boolean).join(', ')],['Note',p.u?'Crossed out on the printed inventory, so left out of the totals':''],['Catalogue',aid(p)]]
+ :[['Price paid',paid(p)],['Est. value',val(p)],['Confidence',p.cf],['Studio',p.s],['Made of',p.mt||p.m],['Color',p.c],['Size',p.z],['Marks',p.sg],['Acquired',[p.f,p.y].filter(Boolean).join(', ')],['Catalogue',p.k.replace('NEW-','New ')]]).filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${E(r[1])}</dd>`).join('');
+ $('ab').textContent=p.ab||'';$('ab').hidden=!p.ab;$('bs').innerHTML=p.bs?'<b>How the value was reached</b> '+E(p.bs)+(/^https:\/\//.test(p.ur||'')?` <a href="${E(p.ur)}" rel="noopener">See a source</a>`:''):'';$('bs').hidden=!p.bs;
  if(!$('dlg').open)$('dlg').showModal()};
 
 /* glass */
@@ -196,16 +198,16 @@ const rooms=[['Teal wall','#23434a','#fff'],['Sand wall','#d8c7aa','#1b1517'],['
 let as=[];const drawA=()=>{const s=q('afind');as=[];const orig=p=>/Original|Photograph|Not stated/.test(p.o);
  const l=A.filter(p=>(akind=='All'||(akind=='Prints')!=orig(p))&&has(p,s));
  $('walls').innerHTML=rooms.map(([r,c,t])=>{const h=l.filter(p=>p.w==r);if(!h.length)return'';as.push(...h);const z=h.length<4?330:h.length<8?250:190;
-  return `<section class="wall" style="--c:${c};--t:${t}"><div class="w"><div class="hd"><h2>${r}</h2><p>${h.length} ${h.length>1?'pieces':'piece'}</p></div><div class="hung">${h.map(p=>`<button class="pc" data-k="${p.k}" style="--z:${Math.round(z*Math.sqrt(p.r))}">${frame(p,1)}<span class="pl"><b>${E(p.t)}</b>${E(p.a||'Artist not named')}<br><i>Paid</i> ${E(p.p?usd(p.p):'not recorded')}${p.v?'<br><i>Sheet value</i> '+usd(p.v,0):''}${p.u?'<br><i>Crossed out on sheet</i>':''}</span></button>`).join('')}</div></div></section>`}).join('');
+  return `<section class="wall" style="--c:${c};--t:${t}"><div class="w"><div class="hd"><h2>${r}</h2><p>${h.length} ${h.length>1?'pieces':'piece'}</p></div><div class="hung">${h.map(p=>`<button class="pc" data-k="${p.k}" style="--z:${Math.round(z*Math.sqrt(p.r))}">${frame(p,1)}<span class="pl"><b>${E(p.t)}</b>${E(p.a||'Artist not named')}<br><i>Paid</i> ${E(p.p?usd(p.p):'not recorded')}${p.lo?'<br><i>Est. value</i> '+usd(p.be,0):''}${p.u?'<br><i>Crossed out on sheet</i>':''}</span></button>`).join('')}</div></div></section>`}).join('');
  $('an').textContent=l.length?`${l.length} pieces`:'No art matches';press('abar',akind)};
 
 /* inventory */
 const cols=['No.','Piece','Type','Year','Paid','Value','Wall or status'];
-const rowOf=p=>isArt(p)?[aid(p),name(p),p.m,p.y||'',p.p||0,p.v||0,p.w+(p.u?', crossed out on sheet':'')]:[p.k.replace('NEW-','New '),name(p),p.t,p.y||'',p.p||0,p.hi||0,p.i?'Photographed':'Needs a photo'];
+const rowOf=p=>isArt(p)?[aid(p),name(p),p.m,p.y||'',p.p||0,p.be||0,p.w+(p.u?', crossed out on sheet':'')]:[p.k.replace('NEW-','New '),name(p),p.t,p.y||'',p.p||0,p.be||0,p.i?'Photographed':'Needs a photo'];
 const drawI=()=>{const s=q('ifind'),l=[...G,...A].filter(p=>(ikind=='Everything'||(ikind=='Art'?isArt(p):ikind=='Needs a photo'?isArt(p)||!p.i:!isArt(p)))&&has(p,s)).map(p=>[p,rowOf(p)]);
  const[c,d]=srt;l.sort((a,b)=>{const x=a[1][c],y=b[1][c];return d*(typeof x=='number'?x-y:String(x).localeCompare(y,'en',{numeric:true}))});
  $('ih').innerHTML=cols.map((h,i)=>`<th aria-sort="${i==c?d>0?'ascending':'descending':'none'}"><button data-c="${i}">${h}${i==c?d>0?' ↑':' ↓':''}</button></th>`).join('');
- $('ib').innerHTML=l.map(([p,r])=>{const o=isArt(p)||p.i,two=p.a?p.t:'';return `<tr>${[E(r[0]),(o?`<button data-k="${E(p.k)}">${E(r[1])}</button>`:E(r[1]))+(two?`<small>${E(two)}</small>`:''),E(isArt(p)?p.m:p.m||p.g),E(r[3]),p.p?usd(p.p):E(p.pt||''),p.v||p.lo?E(isArt(p)?usd(p.v,0):usd(p.lo,0)+'–'+p.hi.toLocaleString('en-US')):'',E(r[6])].map((x,i)=>`<td data-l="${cols[i]}">${x}</td>`).join('')}</tr>`}).join('');
+ $('ib').innerHTML=l.map(([p,r])=>{const o=isArt(p)||p.i,two=p.a?p.t:'';return `<tr>${[E(r[0]),(o?`<button data-k="${E(p.k)}">${E(r[1])}</button>`:E(r[1]))+(two?`<small>${E(two)}</small>`:''),E(p.mt||p.m||p.g),E(r[3]),p.p?usd(p.p):E(p.pt||''),p.lo?usd(p.be,0):'',E(r[6])].map((x,i)=>`<td data-l="${cols[i]}">${x}</td>`).join('')}</tr>`}).join('');
  $('in').textContent=`${l.length} pieces, ${usd(sum(l.map(r=>r[0]).filter(p=>!p.u),'p')+(l.some(r=>r[0].k=='33')?16:0)+(l.some(r=>r[0].k=='34')?16:0))} paid where recorded`;press('ibar',ikind)};
 
 const route=()=>{const h=location.hash.slice(1),v=['glass','art','inventory'].includes(h)?h:'home';document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!=v);
@@ -221,10 +223,10 @@ Promise.all([get('pieces.json'),get('art.json')]).then(([g,a])=>{
  const feat=[...hang.map(h=>A.find(p=>p.k==h[0])),...line.map(h=>G.find(p=>p.k==h[0]))];
  document.querySelectorAll('.hang button,.row button').forEach(b=>{const p=feat.find(p=>p.k==b.dataset.k);b.setAttribute('aria-label',name(p)+', '+p.t);b.onclick=()=>show(p,feat)});
  const gp=G.filter(p=>p.p),v=G.filter(p=>p.lo),L=A.filter(p=>!p.u),ap=L.filter(p=>p.p),av=L.filter(p=>p.v),gt=sum(gp,'p')+32,ph=G.filter(p=>p.i).length,st=(a,b)=>`<div><strong>${a}</strong><span>${b}</span></div>`;
- const est=`${usd(sum(v,'lo'),0)}–${sum(v,'hi').toLocaleString('en-US')}`;
- $('sum').innerHTML=st(usd(gt),`Paid for the ${gp.length+2} pieces with a recorded price`)+st(est,`Estimated value of the ${v.length} pieces priced so far (${usd(sum(v,'p'))} paid)`);$('sum').hidden=false;
- $('asum').innerHTML=st(usd(sum(ap,'p')),`Paid for the ${ap.length} pictures with a recorded price`)+st(usd(sum(L,'x')),'Framing and shipping on top')+st(usd(sum(av,'v'),0),`Written on the sheets for ${av.length} pictures`);
- $('all').innerHTML=st(G.length+A.length,'Pieces catalogued')+st(usd(gt+sum(ap,'p')),'Paid where a price was recorded')+st(ph+' of '+G.length,'Glass and sculpture photographed')+st('0 of '+A.length,'Art photographed at full size');
+ const est=l=>usd(sum(l,'be'),0),lh=l=>`${usd(sum(l,'lo'),0)}–${sum(l,'hi').toLocaleString('en-US')}`,ae=L.filter(p=>p.lo);
+ $('sum').innerHTML=st(usd(gt),`Paid for the ${gp.length+2} pieces with a recorded price`)+st(est(v),`Best estimate today for ${v.length} pieces (range ${lh(v)})`);$('sum').hidden=false;
+ $('asum').innerHTML=st(usd(sum(ap,'p')),`Paid for the ${ap.length} pictures with a recorded price`)+st(usd(sum(L,'x')),'Framing and shipping on top')+st(est(ae),`Best estimate today for ${ae.length} pictures (range ${lh(ae)})`);
+ $('all').innerHTML=st(G.length+A.length,'Pieces catalogued')+st(usd(gt+sum(ap,'p')),'Paid where a price was recorded')+st(est([...v,...ae]),`Best estimate today (range ${lh([...v,...ae])})`)+st(ph+' of '+G.length,'Glass and sculpture photographed')+st('0 of '+A.length,'Art photographed at full size');
  $('hg').textContent=`${G.length} pieces of art glass, ceramics and sculpture, ${ph} photographed so far.`;$('ha').textContent=`${A.length} paintings, prints and textiles, hung wall by wall.`;
  drawG();drawA();drawI()}).catch(()=>{for(const i of['n','an','in'])$(i).textContent='The collection did not load. Refresh to try again.'});
 const bar=(id,f,fn)=>{$(id).onclick=e=>{if(e.target.tagName=='BUTTON'){fn(e.target.textContent);f()}}};
