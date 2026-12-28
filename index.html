@@ -223,9 +223,10 @@ const paid=p=>p.p?usd(p.p)+(p.pn?' ('+p.pn+')':''):(p.pt||'Not recorded');
 const rng=p=>usd(p.lo,0)+'–'+p.hi.toLocaleString('en-US'),val=p=>p.lo?'about '+usd(p.be,0)+' ('+rng(p)+')':'Not yet estimated';
 const slug=a=>a.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const thumb=p=>isArt(p)?apic(p):p.i?'img/'+p.k+(p.r?'-render':'')+'.jpg':'';
+const cru=p=>p.pl=='On cruises'&&p.f?`<span class="d">Cruise: ${E([p.f,p.y].filter(Boolean).join(', '))}</span>`:'';
 const money=p=>`<span class="d">${p.p?'Paid '+usd(p.p,0):'Price paid not recorded'}${p.lo?' · Worth about '+usd(p.be,0):''}</span>`;
 const totals=l=>{const a=l.filter(p=>!p.u),c=sum(a,'p'),v=sum(a.filter(p=>p.lo),'be');return (c?' · '+usd(c,0)+' paid':'')+(v?' · worth about '+usd(v,0):'')};
-const tile=p=>`<button class="tile" data-k="${E(p.k)}"><span class="f">${thumb(p)?`<img loading="lazy" ${isArt(p)?'class="art"':''} src="${E(thumb(p))}" alt="">`:'<span class="d">No photo yet</span>'}</span><b>${E(isArt(p)?p.t:p.a?p.t:p.t||p.c)}</b><span class="d">${E([p.a,p.y].filter(Boolean).join(', '))}</span>${money(p)}</button>`;
+const tile=p=>`<button class="tile" data-k="${E(p.k)}"><span class="f">${thumb(p)?`<img loading="lazy" ${isArt(p)?'class="art"':''} src="${E(thumb(p))}" alt="">`:'<span class="d">No photo yet</span>'}</span><b>${E(isArt(p)?p.t:p.a?p.t:p.t||p.c)}</b><span class="d">${E([p.a,p.y].filter(Boolean).join(', '))}</span>${cru(p)}${money(p)}</button>`;
 const frame=(p,l)=>`<span class="fr ${({w:'w0',x:''})[p.q]??p.q}"><img ${l?'loading="lazy"':''} src="${apic(p)}" width="520" height="${Math.round(520/p.r)}" alt=""></span>`;
 
 const show=(p,list)=>{if(list)set=list;at=set.indexOf(p);const art=isArt(p);
@@ -254,13 +255,13 @@ const wid=p=>{const m=String(p.z||'').match(/([\d.½]+)\s*[x×]\s*([\d.½]+)/);r
 let as=[];const drawA=()=>{const s=q('afind');as=[];const orig=p=>/Original|Photograph|Not stated/.test(p.o);
  const l=A.filter(p=>(akind=='All'||(akind=='Prints')!=orig(p))&&has(p,s));
  const h=[...l].sort((a,b)=>(b.h?1:0)-(a.h?1:0)||String(a.a||'~').localeCompare(String(b.a||'~'))||a.k-b.k);as.push(...h);
- $('walls').innerHTML=h.length?`<section class="gal"><div class="hung">${h.map(p=>`<button class="pc" data-k="${p.k}" style="--z:${wid(p)}">${frame(p,1)}<span class="pl"><b>${E(p.t)}</b>${E(p.a||'Artist not named')}<i>${[p.p?'Paid '+usd(p.p,0):'',p.lo?'Value '+usd(p.be,0):'',p.fa!=null&&p.lo?usd(p.be+p.fa,0)+' framed':''].filter(Boolean).join(' · ')}</i>${p.u?'<i>Crossed out on sheet</i>':''}</span></button>`).join('')}</div></section>`:'';
+ $('walls').innerHTML=h.length?`<section class="gal"><div class="hung">${h.map(p=>`<button class="pc" data-k="${p.k}" style="--z:${wid(p)}">${frame(p,1)}<span class="pl"><b>${E(p.t)}</b>${E(p.a||'Artist not named')}${p.pl=='On cruises'&&p.f?'<i>Cruise: '+E([p.f,p.y].filter(Boolean).join(', '))+'</i>':''}<i>${[p.p?'Paid '+usd(p.p,0):'',p.lo?'Value '+usd(p.be,0):'',p.fa!=null&&p.lo?usd(p.be+p.fa,0)+' framed':''].filter(Boolean).join(' · ')}</i>${p.u?'<i>Crossed out on sheet</i>':''}</span></button>`).join('')}</div></section>`:'';
  $('an').textContent=l.length?`${l.length} pieces`:'No art matches';press('abar',akind)};
 
 /* highlights, artists, story */
 const top=['117','85','90','63','124','NEW-5','75','118','56','126','122','120'];
 let M=[],NP=null,sel='';
-const drawH=()=>{$('high').innerHTML=top.map(k=>G.find(p=>p.k==k)).filter(p=>p&&p.i).map(p=>`<button class="card" data-k="${E(p.k)}"><span class="f"><img loading="lazy" src="${E(thumb(p))}" alt="">${p.r?'<em>AI render</em>':''}</span><b>${E(name(p))}</b><span class="d">${E(sub(p))}</span>${money(p)}</button>`).join('')};
+const drawH=()=>{$('high').innerHTML=top.map(k=>G.find(p=>p.k==k)).filter(p=>p&&p.i).map(p=>`<button class="card" data-k="${E(p.k)}"><span class="f"><img loading="lazy" src="${E(thumb(p))}" alt="">${p.r?'<em>AI render</em>':''}</span><b>${E(name(p))}</b><span class="d">${E(sub(p))}</span>${cru(p)}${money(p)}</button>`).join('')};
 const drawM=bio=>{const m=new Map();[...G,...A].forEach(p=>{if(p.a)m.set(p.a,[...(m.get(p.a)||[]),p])});
  const many=[...m].filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])),one=[...m].filter(x=>x[1].length==1).sort((a,b)=>a[0].localeCompare(b[0]));
  $('mn').textContent=`${m.size} named artists and makers`;$('on').textContent=`${one.length} more names`;
