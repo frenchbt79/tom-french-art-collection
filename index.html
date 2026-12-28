@@ -205,7 +205,8 @@ dialog::backdrop{background:#120d0fcc}
 .dl dt{color:var(--soft)}.dl dd{margin:0}
 .dl nav{display:flex;gap:8px;margin-top:26px}
 .dl nav button,#x{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:0 16px;cursor:pointer}
-#x{position:absolute;top:12px;right:12px;padding:0;font-size:22px}
+#x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:5;padding:0;font-size:22px}
+dialog{overscroll-behavior:contain}html:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){.dl{grid-template-columns:1fr}}
 </style>
 <footer><div class="w"><p>Work in progress, December 2026. Sizes marked “about” were read from photographs. Estimated values are best guesses at what each piece would sell for today, based on sales and listings of similar work found online in December 2026. They are not an appraisal. “Sheet value” is the figure on the printed inventory, mostly a gallery appraisal from the time of purchase. Backgrounds were replaced on some photos; those pieces were not redrawn. Images marked “AI render” were generated from the real photo and may differ in small details; open the piece to see the photo itself.</p></div></footer>
@@ -226,20 +227,22 @@ const thumb=p=>isArt(p)?apic(p):p.i?'img/'+p.k+(p.r?'-render':'')+'.jpg':'';
 const cru=p=>p.pl=='On cruises'&&p.f?`<span class="d">Cruise: ${E([p.f,p.y].filter(Boolean).join(', '))}</span>`:'';
 const money=p=>`<span class="d">${p.p?'Paid '+usd(p.p,0):'Price paid not recorded'}${p.lo?' · Worth about '+usd(p.be,0):''}</span>`;
 const totals=l=>{const a=l.filter(p=>!p.u),c=sum(a,'p'),v=sum(a.filter(p=>p.lo),'be');return (c?' · '+usd(c,0)+' paid':'')+(v?' · worth about '+usd(v,0):'')};
-const tile=p=>`<button class="tile" data-k="${E(p.k)}"><span class="f">${thumb(p)?`<img loading="lazy" ${isArt(p)?'class="art"':''} src="${E(thumb(p))}" alt="">`:'<span class="d">No photo yet</span>'}</span><b>${E(isArt(p)?p.t:p.a?p.t:p.t||p.c)}</b><span class="d">${E([p.a,p.y].filter(Boolean).join(', '))}</span>${cru(p)}${money(p)}</button>`;
+const key=p=>isArt(p)?'a'+p.k:String(p.k);
+const tile=p=>`<button class="tile" data-k="${E(key(p))}"><span class="f">${thumb(p)?`<img loading="lazy" ${isArt(p)?'class="art"':''} src="${E(thumb(p))}" alt="">`:'<span class="d">No photo yet</span>'}</span><b>${E(isArt(p)?p.t:p.a?p.t:p.t||p.c)}</b><span class="d">${E([p.a,p.y].filter(Boolean).join(', '))}</span>${cru(p)}${money(p)}</button>`;
 const frame=(p,l)=>`<span class="fr ${({w:'w0',x:''})[p.q]??p.q}"><img ${l?'loading="lazy"':''} src="${apic(p)}" width="520" height="${Math.round(520/p.r)}" alt=""></span>`;
 
+let backing=false;const hold=()=>{try{if(!backing&&!history.state?.piece)history.pushState({piece:1},'')}catch(x){}};
 const show=(p,list)=>{if(list)set=list;at=set.indexOf(p);const art=isArt(p);
  const ph=art?[[apic(p),p.q=='x'?'Photograph, in its own frame':p.h?'Photograph, frame redrawn':'Small picture from the printed inventory']]:[['img/'+p.k+(p.r?'-render':'')+'.jpg',p.r?'AI render, made from the real photo':'Main photo'],...(p.r?[['img/'+p.k+'-photo.jpg','Real photo']]:[]),...(p.mo||[])];
  const pic=n=>{$('zp').classList.remove('zoom');$('di').src=ph[n][0];$('cap').textContent=ph[n][1]+'. Select the picture to zoom.';$('strip').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==n))};
  $('strip').innerHTML=ph.length>1?ph.map((x,i)=>`<button aria-label="${E(x[1])}" data-n="${i}"><img loading="lazy" src="${E(x[0])}" alt=""></button>`).join(''):'';$('strip').onclick=e=>{const b=e.target.closest('button');if(b)pic(+b.dataset.n)};
  $('sw').hidden=true;pic(0);
- const same=[...G,...A].filter(x=>p.a&&x.a==p.a).length;$('by').hidden=same<2;$('by').textContent=`See all ${same} by ${p.a}`;$('by').onclick=e=>{e.preventDefault();$('dlg').close();location.hash='artists';setTimeout(()=>document.getElementById('m-'+slug(p.a))?.scrollIntoView(),30)};
+ const same=[...G,...A].filter(x=>p.a&&x.a==p.a).length;$('by').hidden=same<2;$('by').textContent=`See all ${same} by ${p.a}`;$('by').onclick=e=>{e.preventDefault();try{history.replaceState(null,'','#artists')}catch(x){location.hash='artists'}$('dlg').close();route();setTimeout(()=>document.getElementById('m-'+slug(p.a))?.scrollIntoView(),30)};
  $('di').alt=p.t+(p.a?' by '+p.a:'');$('dt').textContent=art?p.t:name(p);$('ds').textContent=art?(p.a||'Artist not named'):p.a?p.t:'Maker unknown, or not marked';
  $('dd').innerHTML=(art?[['Price paid',paid(p)],['Framing, shipping',p.x?usd(p.x):''],['Est. value',val(p)],['Confidence',p.cf],['Sheet value',p.v?usd(p.v,0):''],['Made of',p.mt||p.m],['Kind',p.o],['Edition',p.e],['Signature',p.sg],['Framing',p.fr],['Size',p.z?p.z+' in':''],['Acquired',[p.f,p.y].filter(Boolean).join(', ')],['Note',p.u?'Crossed out on the printed inventory, so left out of the totals':''],['Catalogue',aid(p)]]
  :[['Price paid',paid(p)],['Est. value',val(p)],['Confidence',p.cf],['Studio',p.s],['Made of',p.mt||p.m],['Color',p.c],['Size',p.z],['Marks',p.sg],['Acquired',[p.f,p.y].filter(Boolean).join(', ')],['Catalogue',p.k.replace('NEW-','New ')]]).filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${E(r[1])}</dd>`).join('');
  $('ab').textContent=p.ab||'';$('ab').hidden=!p.ab;$('bs').innerHTML=p.bs?'<b>How the value was reached</b> '+E(p.bs)+(/^https:\/\//.test(p.ur||'')?` <a href="${E(p.ur)}" rel="noopener">See a source</a>`:''):'';$('bs').hidden=!p.bs;
- if(!$('dlg').open)$('dlg').showModal()};
+ if(!$('dlg').open){$('dlg').showModal();hold()}$('dlg').scrollTop=0};
 
 /* glass */
 const top12=['117','124','90','85','NEW-5','44','63','122','97','101','NEW-4','56','75','55','109','54','73','79','120','86'];
@@ -288,7 +291,7 @@ const rowOf=p=>isArt(p)?[aid(p),name(p),p.m,p.y||'',p.p||0,p.be||0,(p.h?'Photogr
 const drawI=()=>{const s=q('ifind'),l=[...G,...A].filter(p=>(ikind=='Everything'||(ikind=='Art'?isArt(p):ikind=='Needs a photo'?(isArt(p)?!p.h:!p.i):!isArt(p)))&&has(p,s)).map(p=>[p,rowOf(p)]);
  const[c,d]=srt;l.sort((a,b)=>{const x=a[1][c],y=b[1][c];return d*(typeof x=='number'?x-y:String(x).localeCompare(y,'en',{numeric:true}))});
  $('ih').innerHTML=cols.map((h,i)=>`<th aria-sort="${i==c?d>0?'ascending':'descending':'none'}"><button data-c="${i}">${h}${i==c?d>0?' ↑':' ↓':''}</button></th>`).join('');
- $('ib').innerHTML=l.map(([p,r])=>{const o=isArt(p)||p.i,two=p.a?p.t:'';return `<tr>${[E(r[0]),(o?`<button data-k="${E(p.k)}">${E(r[1])}</button>`:E(r[1]))+(two?`<small>${E(two)}</small>`:''),E(p.mt||p.m||p.g),E(r[3]),p.p?usd(p.p):E(p.pt||''),p.lo?usd(p.be,0):'',E(r[6])].map((x,i)=>`<td data-l="${cols[i]}">${x}</td>`).join('')}</tr>`}).join('');
+ $('ib').innerHTML=l.map(([p,r])=>{const o=isArt(p)||p.i,two=p.a?p.t:'';return `<tr>${[E(r[0]),(o?`<button data-k="${E(key(p))}">${E(r[1])}</button>`:E(r[1]))+(two?`<small>${E(two)}</small>`:''),E(p.mt||p.m||p.g),E(r[3]),p.p?usd(p.p):E(p.pt||''),p.lo?usd(p.be,0):'',E(r[6])].map((x,i)=>`<td data-l="${cols[i]}">${x}</td>`).join('')}</tr>`}).join('');
  $('in').textContent=`${l.length} pieces, ${usd(sum(l.map(r=>r[0]).filter(p=>!p.u),'p')+(l.some(r=>r[0].k=='33')?16:0)+(l.some(r=>r[0].k=='34')?16:0))} paid where recorded`;press('ibar',ikind)};
 
 const route=()=>{const h=location.hash.slice(1),v=['glass','art','artists','story','inventory'].includes(h)?h:'home';document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!=v);
@@ -316,15 +319,18 @@ $('find').oninput=drawG;$('afind').oninput=drawA;$('ifind').oninput=drawI;
 $('grid').onclick=e=>{const c=e.target.closest('.card');if(c)show(gs[c.dataset.i],gs)};
 $('walls').onclick=e=>{const c=e.target.closest('.pc');if(c)show(as.find(p=>p.k==c.dataset.k),as)};
 $('ih').onclick=e=>{const c=e.target.dataset.c;if(c!=null){srt=[+c,srt[0]==c?-srt[1]:c>3&&c<6?-1:1];drawI()}};
-$('ib').onclick=e=>{const k=e.target.dataset.k;if(k){const l=[...$('ib').querySelectorAll('button')].map(b=>[...G,...A].find(p=>p.k==b.dataset.k));show(l.find(p=>p.k==k),l)}};
+$('ib').onclick=e=>{const k=e.target.dataset.k;if(k){const l=[...$('ib').querySelectorAll('button')].map(b=>all().find(p=>key(p)==b.dataset.k));show(l.find(p=>key(p)==k),l)}};
 const go=n=>show(set[(at+n+set.length)%set.length]);
-document.querySelector('main').addEventListener('click',e=>{const t=e.target.closest('.tile,#high .card');if(t){const l=[...t.parentElement.children].map(b=>all().find(p=>p.k==b.dataset.k)),p=all().find(p=>p.k==t.dataset.k);show(p,l);return}
+document.querySelector('main').addEventListener('click',e=>{const t=e.target.closest('.tile,#high .card');if(t){const l=[...t.parentElement.children].map(b=>all().find(p=>key(p)==b.dataset.k)),p=all().find(p=>key(p)==t.dataset.k);show(p,l);return}
  const b=e.target.closest('[data-s]');if(b)choose(b.dataset.s,!b.closest('.years'));if(e.target.closest('[data-near]'))$('nmap').scrollIntoView({behavior:'smooth',block:'center'})});
 document.querySelector('main').addEventListener('keydown',e=>{const b=e.target.closest('.pin');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 const aim=e=>{const b=$('zp').getBoundingClientRect();$('di').style.transformOrigin=`${(e.clientX-b.left)/b.width*100}% ${(e.clientY-b.top)/b.height*100}%`};
 $('di').onclick=e=>{aim(e);$('zp').classList.toggle('zoom')};$('di').onkeydown=e=>{if(e.key=='Enter')$('zp').classList.toggle('zoom')};
 $('zp').onpointermove=e=>{if($('zp').classList.contains('zoom'))aim(e)};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('x').onclick=()=>$('dlg').close();
+/* the phone or browser Back button closes the open piece */
+$('dlg').addEventListener('close',()=>{if(!$('dlg').open&&history.state?.piece&&!backing){backing=true;history.back()}});
+addEventListener('popstate',()=>{if(backing){backing=false;if($('dlg').open)hold();return}if($('dlg').open)$('dlg').close()});
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 $('dlg').onkeydown=e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)};
 }
